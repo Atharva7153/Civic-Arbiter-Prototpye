@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { hardcodedCases } from '@/data/cases';
 import { getPriorityLabel, getPriorityColor } from '@/lib/scoring';
 import { getEscalationDescription } from '@/lib/escalation';
+import { List, FileText, Map, Filter, SortAsc } from 'lucide-react';
 
 export default function CasesPage() {
   const [filterStatus, setFilterStatus] = useState<string>('all');
@@ -40,22 +41,31 @@ export default function CasesPage() {
   }
 
   return (
-    <div className="container" style={{ paddingTop: '2rem', paddingBottom: '2rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 'bold' }}>All Civic Cases</h1>
+    <div className="container" style={{ paddingTop: '1.5rem', paddingBottom: '2rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
+        <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <List size={28} />
+          All Civic Cases
+        </h1>
         <Link href="/submit" className="btn btn-success">
-          Submit New Case
+          <FileText size={18} />
+          Submit New
         </Link>
       </div>
 
       {/* Filters */}
-      <div className="card" style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+      <div className="card" style={{ marginBottom: '1.5rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', fontWeight: '600', fontSize: '0.875rem' }}>
+          <Filter size={16} />
+          Filters & Sorting
+        </div>
+        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
         <div>
-          <label style={{ marginRight: '0.5rem', fontWeight: '500' }}>Status:</label>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: '500', fontSize: '0.875rem' }}>Status:</label>
           <select 
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="form-select" style={{ width: 'auto', display: 'inline-block' }}
+            className="form-select" style={{ width: 'auto', display: 'inline-block', padding: '0.5rem', fontSize: '0.875rem' }}
           >
             <option value="all">All</option>
             <option value="pending">Pending</option>
@@ -66,11 +76,11 @@ export default function CasesPage() {
         </div>
 
         <div>
-          <label style={{ marginRight: '0.5rem', fontWeight: '500' }}>Escalation:</label>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: '500', fontSize: '0.875rem' }}>Escalation:</label>
           <select 
             value={filterEscalation}
             onChange={(e) => setFilterEscalation(e.target.value)}
-            className="form-select" style={{ width: 'auto', display: 'inline-block' }}
+            className="form-select" style={{ width: 'auto', display: 'inline-block', padding: '0.5rem', fontSize: '0.875rem' }}
           >
             <option value="all">All Levels</option>
             <option value="0">Level 0</option>
@@ -82,11 +92,11 @@ export default function CasesPage() {
         </div>
 
         <div>
-          <label style={{ marginRight: '0.5rem', fontWeight: '500' }}>Ward:</label>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: '500', fontSize: '0.875rem' }}>Ward:</label>
           <select 
             value={filterWard}
             onChange={(e) => setFilterWard(e.target.value)}
-            className="form-select" style={{ width: 'auto', display: 'inline-block' }}
+            className="form-select" style={{ width: 'auto', display: 'inline-block', padding: '0.5rem', fontSize: '0.875rem' }}
           >
             <option value="all">All Wards</option>
             {uniqueWards.map(ward => (
@@ -96,19 +106,20 @@ export default function CasesPage() {
         </div>
 
         <div>
-          <label style={{ marginRight: '0.5rem', fontWeight: '500' }}>Sort by:</label>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: '500', fontSize: '0.875rem' }}><SortAsc size={16} /> Sort:</label>
           <select 
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as 'priority' | 'date')}
-            className="form-select" style={{ width: 'auto', display: 'inline-block' }}
+            className="form-select" style={{ width: 'auto', display: 'inline-block', padding: '0.5rem', fontSize: '0.875rem' }}
           >
             <option value="priority">Priority Score</option>
             <option value="date">Date (Newest)</option>
           </select>
         </div>
 
-        <div style={{ marginLeft: 'auto', fontSize: '0.875rem', color: '#6b7280' }}>
-          Showing {filteredCases.length} of {hardcodedCases.length} cases
+        <div style={{ marginLeft: 'auto', fontSize: '0.75rem', color: '#6b7280' }}>
+          {filteredCases.length} of {hardcodedCases.length}
+        </div>
         </div>
       </div>
 
@@ -141,18 +152,20 @@ export default function CasesPage() {
                   </span>
                 </div>
 
-                <p style={{ color: '#374151', marginBottom: '0.5rem' }}>{caseData.description}</p>
+                <p style={{ color: '#374151', marginBottom: '0.5rem', fontSize: '0.875rem' }}>{caseData.description}</p>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', fontSize: '0.875rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '0.5rem', fontSize: '0.875rem' }}>
                   <div>
                     <strong>Category:</strong>{' '}
-                    <span className="capitalize">
+                    <span style={{ textTransform: 'capitalize' }}>
                       {caseData.aiEvaluation.category.replace('-', ' ')}
                     </span>
                   </div>
                   <div>
                     <strong>Severity:</strong>{' '}
-                    <span className="capitalize font-semibold" style={{
+                    <span style={{
+                      textTransform: 'capitalize',
+                      fontWeight: '600',
                       color: caseData.aiEvaluation.severity === 'critical' ? '#DC2626' :
                              caseData.aiEvaluation.severity === 'high' ? '#EA580C' :
                              caseData.aiEvaluation.severity === 'medium' ? '#D97706' : '#65A30D'

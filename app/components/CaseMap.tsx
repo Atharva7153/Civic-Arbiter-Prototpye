@@ -76,11 +76,11 @@ export default function CaseMap({ latitude, longitude, address, caseId, severity
   return (
     <div 
       id="map" 
+      className="map-container"
       style={{ 
-        width: '100%', 
-        height: '400px', 
-        borderRadius: '0.375rem',
-        border: '1px solid #e5e7eb'
+        borderRadius: '0.5rem',
+        border: '1px solid #e5e7eb',
+        overflow: 'hidden'
       }}
     />
   );

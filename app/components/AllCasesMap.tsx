@@ -12,6 +12,7 @@ interface AllCasesMapProps {
   cases: Case[];
   showWardZones?: boolean;
   showHeatmap?: boolean;
+  showLegend?: boolean;
 }
 
 interface WardData {
@@ -125,7 +126,7 @@ const calculateWardZones = (cases: Case[]): WardData[] => {
   return wardZones;
 };
 
-export default function AllCasesMap({ cases, showWardZones = true, showHeatmap = false }: AllCasesMapProps) {
+export default function AllCasesMap({ cases, showWardZones = true, showHeatmap = false, showLegend = true }: AllCasesMapProps) {
   useEffect(() => {
     // Calculate center point from all cases
     const avgLat = cases.reduce((sum, c) => sum + c.location.latitude, 0) / cases.length;
@@ -365,23 +366,26 @@ export default function AllCasesMap({ cases, showWardZones = true, showHeatmap =
       }
     });
     
-    const legend = new LegendControl();
-    legend.addTo(map);
+    // Only add legend if showLegend is true
+    if (showLegend) {
+      const legend = new LegendControl();
+      legend.addTo(map);
+    }
 
     // Cleanup on unmount
     return () => {
       map.remove();
     };
-  }, [cases, showWardZones, showHeatmap]);
+  }, [cases, showWardZones, showHeatmap, showLegend]);
 
   return (
     <div 
       id="all-cases-map" 
+      className="map-container"
       style={{ 
-        width: '100%', 
-        height: '600px', 
-        borderRadius: '0.375rem',
-        border: '2px solid #e5e7eb'
+        borderRadius: '0.5rem',
+        border: '2px solid #e5e7eb',
+        overflow: 'hidden'
       }}
     />
   );
